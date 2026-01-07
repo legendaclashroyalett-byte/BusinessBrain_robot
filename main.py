@@ -1,9 +1,15 @@
 import asyncio
+import os
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, LabeledPrice
 
-TOKEN = "8512796088:AAGA4zGQJ_sS2QOs6Xv2AyHETxwjGyO0ZYA"
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+
+if not TOKEN:
+    print("Error: TELEGRAM_BOT_TOKEN environment variable is not set")
+    print("Please set your Telegram bot token in the Secrets tab")
+    exit(1)
 
 # Все товары
 products = {
